@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Beanoid</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: #0d0d10; color: #f2efe6;
+      font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main { max-width: 340px; padding: 28px; text-align: center; }
+    h1 { margin: 0 0 8px; font-size: 20px; }
+    p { margin: 0 0 20px; color: #b7b2a6; }
+    button {
+      padding: 10px 18px; border: 1px solid #4a4740; border-radius: 8px;
+      background: transparent; color: inherit; font: inherit; cursor: pointer;
+    }
+    button:hover { border-color: #8f897b; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Beanoid</h1>
+    <p id="message">Finishing Discord login...</p>
+    <button id="close" type="button">Close</button>
+  </main>
+  <script>
+    (() => {
+      const message = document.getElementById('message');
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code') || '';
+      const state = params.get('state') || '';
+      const denied = params.get('error') || '';
+      // The code is one-time, but keep it out of the address bar and history.
+      try { history.replaceState(null, '', window.location.pathname); } catch (error) {}
+
+      let sent = false;
+      try {
+        if (window.opener && !window.opener.closed) {
+          window.opener.postMessage(
+            {
+              type: 'beanoid.auth',
+              code: denied ? '' : code,
+              state: denied ? '' : state,
+              error: denied ? 'Discord did not allow the login.' : '',
+            },
+            '*'
+          );
+          sent = true;
+        }
+      } catch (error) {
+        sent = false;
+      }
+
+      if (sent) {
+        message.textContent = 'You are signed in. You can close this window.';
+        window.setTimeout(() => window.close(), 500);
+      } else {
+        message.textContent = 'Close this tab and press Connect in the game.';
+      }
+
+      document.getElementById('close').addEventListener('click', () => window.close());
+    })();
+  </script>
+</body>
+</html>
