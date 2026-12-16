@@ -23,4 +23,5 @@ This page is only a doorway. It sends you straight into the live match, so the
 link never has to change.
 
 The match itself runs on a small server at home. If the page says Beanoid is
-offline, the server is asleep or restarting - check back a little later.
+updating, the server is restarting. If it says the server is down, the server
+is offline - check back a little later.
