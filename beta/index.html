@@ -19,15 +19,9 @@
   <meta property="og:title" content="Beanoid | Private Beta">
   <meta property="og:description" content="Beanoid private playtest. Invite code required.">
   <meta property="og:url" content="https://beanoid.github.io/beta/">
-  <meta property="og:image" content="https://beanoid.github.io/covers/preview-beta3.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Beanoid's original cosmetics cover art">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Beanoid | Private Beta">
   <meta name="twitter:description" content="Beanoid private playtest. Invite code required.">
-  <meta name="twitter:image" content="https://beanoid.github.io/covers/preview-beta3.jpg">
   <style>
     :root { color-scheme: dark; }
     html, body { height: 100%; }
@@ -57,11 +51,62 @@
     #retry:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
     #retry[hidden] { display: none; }
     noscript p { position: fixed; inset: 0; display: grid; place-items: center; margin: 0; }
+
+    :root { --ui-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+    #hint { inset: auto 16px calc(50% - 65px); padding: 0; background: transparent;
+      color: #fff9; z-index: 3; font: 500 11px ui-monospace, Consolas, monospace; }
+    .beta-loading { position:absolute; inset:0; z-index:2; background:#000;
+      display:grid; place-items:center; pointer-events:none; }
+    .beta-loading__inner {display:grid; justify-items:center; gap:14px; transform:translateY(-13px);}
+    #hint[hidden] ~ .beta-loading { display:none; }
+    .loading__boot-title {
+  margin-bottom: 6px;
+  font: 800 clamp(3rem, 8vw, 7rem)/0.9 var(--ui-sans);
+  letter-spacing: -0.06em;
+  color: #fff;
+  text-shadow:
+    0 3px 0 #000,
+    0 16px 46px rgba(0, 0, 0, 0.92);
+}
+
+.loading__boot-track {
+  width: min(360px, 64vw);
+  height: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.loading__boot-fill {
+  width: 0%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.75);
+  transition: width 160ms linear;
+}
+
+
+    .beta-loading .loading__boot-fill { width:32%; animation: beta-loading-track 1.45s ease-in-out infinite alternate; }
+    @keyframes beta-loading-track { from {transform:translateX(-104%)} to {transform:translateX(310%)} }
+    .beta-loading .loading__runner { position:absolute; left:50%; bottom:clamp(1rem,2.6vw,2.4rem);
+      height:clamp(28px,3.8vw,52px); width:auto; transform:translateX(-50%); }
+    #retry {z-index:4; top:calc(50% + 80px);}
+    #game:has(#retry:not([hidden])) .loading__boot-track,
+    #game:has(#retry:not([hidden])) .loading__runner {visibility:hidden;}
+    @media(prefers-reduced-motion:reduce) {
+      .beta-loading .loading__boot-fill { animation:none; }
+      .beta-loading .loading__runner { visibility:hidden; }
+    }
   </style>
 </head>
 <body>
   <div id="game">
-    <p id="hint" role="status">Loading&hellip;</p>
+    <p id="hint" role="status">Loading Beanoid Beta&hellip;</p>
+    <div class="beta-loading" aria-hidden="true">
+      <div class="beta-loading__inner">
+        <span class="loading__boot-title">Beanoid</span>
+        <div class="loading__boot-track"><div class="loading__boot-fill"></div></div>
+      </div>
+      <img class="loading__runner" src="./loading-runner.gif" alt="" />
+    </div>
     <button id="retry" type="button" hidden>Try again</button>
   </div>
   <noscript><p>Enable JavaScript to play Beanoid | Private Beta.</p></noscript>
